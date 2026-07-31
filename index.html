@@ -7,29 +7,16 @@
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <div class="wrap">
-        <header>
-            <div>
-                <p class="eye">Fourier Analyzer</p>
-                <h1>Fourier Draw</h1>
-                <p class="sub">Upload an SVG file and watch epicycles reconstruct the drawing.</p>
-            </div>
-            <div class="badge">DFT - N points sampled by arc length</div>
-        </header>
+    <h1>Fourier Draw</h1>
+    <canvas id="canvas" width="640" height="480"></canvas>
 
-        <div class="grid">
-            <div class="stage" id="stage">
-                <div class="stage-grid"></div>
-                <canvas id="canvas" width="860" height="640"></canvas>
-                <div class="drop" id="drop">
-                    <div class="drop-icon">↑</div>
-                    <p>Drag an .svg file here</p>
-                    <small>or click to choose - simple shapes and single strokes work best</small>
-                    <button class="btn" type="button" id="browseBtn">Choose file</button>
-                    <input type="file" id="fileInput" accept=".svg,image/svg+xml">
-                </div>
-            </div>
-        </div>
-    </div>    
+    <div class="controls">
+        <input type="file" id="fileInput" accept=".svg,image/svg+xml">
+        <button id="playbtn">Pause</button>
+        <label>Circles <input type="range" id="circlesrange" min="1" max="1" value="1" disabled></label>
+        <label>Speed <input type="range" id="speedrange" min="1" max="20" value="5"></label>
+    </div>
+
+    <script src="./script.js"></script>
 </body>
 </html>
